@@ -74,7 +74,15 @@
         "height": 320,
         "transform": [
           {
-            "filter": "datum.date <= '2025-07-01'"
+            "filter": {
+              "field": "date",
+              "timeUnit": "yearmonth",
+              "lte": {
+                "year": 2025,
+                "month": 7,
+                "date": 1
+              }
+            }
           }
         ],
         "mark": {
