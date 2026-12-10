@@ -42,4 +42,4 @@ python3 build.py
 node scripts/validate-datapackage.mjs .
 ```
 
-The build checks the source checksum, headers, dates, complete monthly sequence and country totals before writing data. Any future automated refresh must run the DataPressr data gate before committing.
+The build checks the source checksum, headers, dates, complete monthly sequence and country totals before writing data.
