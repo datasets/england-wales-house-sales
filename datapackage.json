@@ -1,0 +1,119 @@
+{
+  "name": "england-wales-house-sales",
+  "title": "Registered home sales in England and Wales",
+  "description": "Monthly UK HPI residential sales counts for England and Wales, January 1995\u2013July 2026. Frozen September 2026 release; recent counts incomplete and subject to revision.",
+  "status": "structured",
+  "licenses": [
+    {
+      "name": "OGL-UK-3.0",
+      "path": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "title": "Open Government Licence v3.0"
+    }
+  ],
+  "sources": [
+    {
+      "title": "HM Land Registry UK HPI September 2026 release",
+      "path": "https://www.gov.uk/government/statistical-data-sets/uk-house-price-index-data-downloads-september-2026"
+    },
+    {
+      "title": "UK HPI Sales CSV",
+      "path": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Sales-2026-09.csv"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-10",
+    "gate": {
+      "minRows": 379,
+      "key": "date",
+      "dateField": "date",
+      "maxKeyLoss": 0
+    }
+  },
+  "resources": [
+    {
+      "name": "monthly",
+      "path": "data/monthly.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "mediatype": "text/csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "date",
+            "type": "date",
+            "description": "Transaction month, represented by first day",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "registered_sales",
+            "type": "integer",
+            "description": "Residential transactions registered by source extraction; not seasonally adjusted; recent months incomplete",
+            "constraints": {
+              "required": true
+            }
+          }
+        ],
+        "primaryKey": "date"
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "historical-sales",
+      "title": "Recorded home sales, 1995\u2013July 2025 (last 12 available months omitted)",
+      "resources": [
+        "monthly"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "filter": "datum.date <= '2025-07-01'"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "color": "#111827"
+        },
+        "encoding": {
+          "x": {
+            "field": "date",
+            "type": "temporal",
+            "title": "Transaction month"
+          },
+          "y": {
+            "field": "registered_sales",
+            "type": "quantitative",
+            "title": "Registered residential sales (not seasonally adjusted)",
+            "scale": {
+              "zero": true
+            },
+            "axis": {
+              "format": "~s"
+            }
+          },
+          "tooltip": [
+            {
+              "field": "date",
+              "type": "temporal",
+              "format": "%b %Y",
+              "title": "Month"
+            },
+            {
+              "field": "registered_sales",
+              "type": "quantitative",
+              "format": ",",
+              "title": "Registered sales"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

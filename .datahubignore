@@ -1,0 +1,11 @@
+archive
+scripts
+AGENTS.md
+build.py
+__pycache__
+.github
+.datahubignore
+.gitignore
+node_modules
+package.json
+package-lock.json
