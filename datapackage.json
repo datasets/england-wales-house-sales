@@ -1,7 +1,7 @@
 {
   "name": "england-wales-house-sales",
   "title": "Registered home sales in England and Wales",
-  "description": "Monthly UK HPI residential sales counts for England and Wales, January 1995\u2013July 2026. Frozen September 2026 release; recent counts incomplete and subject to revision.",
+  "description": "Home sales registered each month in England and Wales, January 1995 to July 2026, from HM Land Registry. Sales ranged from about 25,000 in April 2020 to 170,000 in June 2021.",
   "status": "structured",
   "licenses": [
     {
@@ -63,7 +63,7 @@
   "views": [
     {
       "name": "historical-sales",
-      "title": "Recorded home sales, 1995\u2013July 2025 (last 12 available months omitted)",
+      "title": "Home sales in England and Wales, 1995–2025",
       "resources": [
         "monthly"
       ],
@@ -83,43 +83,98 @@
                 "date": 1
               }
             }
+          },
+          {
+            "window": [
+              {
+                "op": "mean",
+                "field": "registered_sales",
+                "as": "avg12"
+              }
+            ],
+            "frame": [
+              -11,
+              0
+            ],
+            "sort": [
+              {
+                "field": "date"
+              }
+            ]
           }
         ],
-        "mark": {
-          "type": "line",
-          "color": "#111827"
-        },
         "encoding": {
           "x": {
             "field": "date",
             "type": "temporal",
-            "title": "Transaction month"
-          },
-          "y": {
-            "field": "registered_sales",
-            "type": "quantitative",
-            "title": "Registered residential sales (not seasonally adjusted)",
-            "scale": {
-              "zero": true
-            },
+            "title": null,
             "axis": {
-              "format": "~s"
+              "tickCount": 8,
+              "format": "%Y"
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "color": "#c7cbd1",
+              "strokeWidth": 1
+            },
+            "encoding": {
+              "y": {
+                "field": "registered_sales",
+                "type": "quantitative",
+                "scale": {
+                  "zero": true
+                },
+                "axis": {
+                  "format": "~s",
+                  "title": "Sales a month (grey) and 12-month average (blue); latest 12 months left out as incomplete"
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "date",
+                  "type": "temporal",
+                  "format": "%b %Y",
+                  "title": "Month"
+                },
+                {
+                  "field": "registered_sales",
+                  "type": "quantitative",
+                  "format": ",",
+                  "title": "Registered sales"
+                }
+              ]
             }
           },
-          "tooltip": [
-            {
-              "field": "date",
-              "type": "temporal",
-              "format": "%b %Y",
-              "title": "Month"
+          {
+            "mark": {
+              "type": "line",
+              "color": "#1d4ed8",
+              "strokeWidth": 2.5
             },
-            {
-              "field": "registered_sales",
-              "type": "quantitative",
-              "format": ",",
-              "title": "Registered sales"
+            "encoding": {
+              "y": {
+                "field": "avg12",
+                "type": "quantitative"
+              }
             }
-          ]
+          }
+        ],
+        "config": {
+          "view": {
+            "stroke": null
+          },
+          "axis": {
+            "labelFontSize": 12,
+            "titleFontSize": 12,
+            "labelColor": "#555555",
+            "titleColor": "#555555",
+            "gridColor": "#e5e5e5",
+            "domainColor": "#999999"
+          }
         }
       }
     }
