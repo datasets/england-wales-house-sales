@@ -130,7 +130,7 @@
                 },
                 "axis": {
                   "format": "~s",
-                  "title": "Sales a month (grey) and 12-month average (blue); latest 12 months left out as incomplete"
+                  "title": "Registered sales a month"
                 }
               },
               "tooltip": [
@@ -176,7 +176,8 @@
             "domainColor": "#999999"
           }
         }
-      }
+      },
+      "description": "Grey: monthly sales. Blue: 12-month average. The latest 12 months are left out because registrations are still incomplete."
     }
   ]
 }
