@@ -1,7 +1,7 @@
 {
   "name": "england-wales-house-sales",
   "title": "Registered home sales in England and Wales",
-  "description": "Home sales registered each month in England and Wales, January 1995 to July 2026, from HM Land Registry. Sales ranged from about 25,000 in April 2020 to 170,000 in June 2021.",
+  "description": "Home sales in England and Wales halved in 2008, from about 1.26 million in 2007 to 640,000, and have not returned to the 1.33 million of 2002. Monthly registered sales from HM Land Registry, January 1995 to July 2026.",
   "status": "structured",
   "licenses": [
     {
@@ -63,121 +63,120 @@
   "views": [
     {
       "name": "historical-sales",
-      "title": "Home sales in England and Wales, 1995–2025",
+      "title": "Home sales in England and Wales halved in 2008 and have not been near their 2002 peak since",
+      "specType": "vega-lite",
       "resources": [
         "monthly"
       ],
-      "specType": "vega-lite",
       "spec": {
         "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-        "width": "container",
-        "height": 320,
-        "transform": [
-          {
-            "filter": {
-              "field": "date",
-              "timeUnit": "yearmonth",
-              "lte": {
-                "year": 2025,
-                "month": 7,
-                "date": 1
-              }
-            }
-          },
-          {
-            "window": [
-              {
-                "op": "mean",
-                "field": "registered_sales",
-                "as": "avg12"
-              }
-            ],
-            "frame": [
-              -11,
-              0
-            ],
-            "sort": [
-              {
-                "field": "date"
-              }
-            ]
-          }
-        ],
-        "encoding": {
-          "x": {
-            "field": "date",
-            "type": "temporal",
-            "title": null,
-            "axis": {
-              "tickCount": 8,
-              "format": "%Y"
-            }
+        "data": {
+          "url": "data/monthly.csv",
+          "format": {
+            "type": "csv"
           }
         },
+        "transform": [
+          {
+            "calculate": "year(toDate(datum.date))",
+            "as": "yr"
+          },
+          {
+            "filter": "datum.yr >= 1995 && datum.yr <= 2024"
+          },
+          {
+            "aggregate": [
+              {
+                "op": "sum",
+                "field": "registered_sales",
+                "as": "sales"
+              }
+            ],
+            "groupby": [
+              "yr"
+            ]
+          },
+          {
+            "calculate": "datum.yr === 2008 ? 'crash' : 'other'",
+            "as": "hl"
+          }
+        ],
+        "width": "container",
+        "height": 320,
         "layer": [
           {
-            "mark": {
-              "type": "line",
-              "color": "#c7cbd1",
-              "strokeWidth": 1
-            },
+            "mark": "bar",
             "encoding": {
-              "y": {
-                "field": "registered_sales",
-                "type": "quantitative",
-                "scale": {
-                  "zero": true
-                },
+              "x": {
+                "field": "yr",
+                "type": "ordinal",
+                "title": null,
                 "axis": {
-                  "format": "~s",
-                  "title": "Registered sales a month"
+                  "labelAngle": 0,
+                  "values": [
+                    1995,
+                    2000,
+                    2005,
+                    2010,
+                    2015,
+                    2020
+                  ]
                 }
               },
-              "tooltip": [
-                {
-                  "field": "date",
-                  "type": "temporal",
-                  "format": "%b %Y",
-                  "title": "Month"
-                },
-                {
-                  "field": "registered_sales",
-                  "type": "quantitative",
-                  "format": ",",
-                  "title": "Registered sales"
+              "y": {
+                "field": "sales",
+                "type": "quantitative",
+                "title": "Home sales registered in the year",
+                "axis": {
+                  "format": "~s"
                 }
-              ]
+              },
+              "color": {
+                "field": "hl",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "crash",
+                    "other"
+                  ],
+                  "range": [
+                    "#b91c1c",
+                    "#9ca3af"
+                  ]
+                }
+              }
             }
           },
           {
+            "transform": [
+              {
+                "filter": "datum.yr === 2002 || datum.yr === 2007 || datum.yr === 2008"
+              }
+            ],
             "mark": {
-              "type": "line",
-              "color": "#1d4ed8",
-              "strokeWidth": 2.5
+              "type": "text",
+              "dy": -6,
+              "fontSize": 12
             },
             "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "ordinal"
+              },
               "y": {
-                "field": "avg12",
+                "field": "sales",
                 "type": "quantitative"
+              },
+              "text": {
+                "field": "sales",
+                "type": "quantitative",
+                "format": ",.3~s"
               }
             }
           }
-        ],
-        "config": {
-          "view": {
-            "stroke": null
-          },
-          "axis": {
-            "labelFontSize": 12,
-            "titleFontSize": 12,
-            "labelColor": "#555555",
-            "titleColor": "#555555",
-            "gridColor": "#e5e5e5",
-            "domainColor": "#999999"
-          }
-        }
-      },
-      "description": "Grey: monthly sales. Blue: 12-month average. The latest 12 months are left out because registrations are still incomplete."
+        ]
+      }
     }
   ]
 }

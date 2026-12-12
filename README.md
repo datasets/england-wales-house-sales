@@ -2,7 +2,7 @@ Monthly residential property sales recorded in the UK House Price Index for Engl
 
 ## What stands out
 
-Recorded sales ranged from about 25,000 in April 2020 to about 170,000 in June 2021, nearly seven times as many. Those are the lowest and highest monthly counts in this frozen series since 1995. They are unadjusted monthly counts, not seasonally adjusted measures of housing demand.
+Annual sales fell by half in 2008, from about 1.26 million in 2007 to about 640,000, and the 2002 peak of about 1.33 million has not been matched since; the 2021 stamp-duty-holiday spike reached about 1.11 million. Recorded sales ranged from about 25,000 in April 2020 to about 170,000 in June 2021, nearly seven times as many. Those are the lowest and highest monthly counts in this frozen series since 1995. They are unadjusted monthly counts, not seasonally adjusted measures of housing demand.
 
 The chart ends in July 2025, omitting the last twelve available months because of incomplete registrations. The CSV retains all published observations. Older periods can also be revised.
 
