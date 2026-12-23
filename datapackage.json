@@ -1,7 +1,7 @@
 {
   "name": "england-wales-house-sales",
   "title": "Registered home sales in England and Wales",
-  "description": "Home sales in England and Wales halved in 2008, from about 1.26 million in 2007 to 640,000, and have not returned to the 1.33 million of 2002. Monthly registered sales from HM Land Registry, January 1995 to July 2026.",
+  "description": "Home sales in England and Wales halved in 2008, from about 1.26 million in 2007 to 640,000, and have not returned to the 1.33 million of 2002. Monthly registered sales from HM Land Registry, January 1995 to August 2026.",
   "status": "structured",
   "licenses": [
     {
@@ -12,19 +12,19 @@
   ],
   "sources": [
     {
-      "title": "HM Land Registry UK HPI September 2026 release",
-      "path": "https://www.gov.uk/government/statistical-data-sets/uk-house-price-index-data-downloads-september-2026"
+      "title": "HM Land Registry UK HPI October 2026 release",
+      "path": "https://www.gov.uk/government/statistical-data-sets/uk-house-price-index-data-downloads-october-2026"
     },
     {
       "title": "UK HPI Sales CSV",
-      "path": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Sales-2026-09.csv"
+      "path": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Sales-2026-10.csv"
     }
   ],
   "upkeep": {
     "mode": "frozen",
-    "snapshot": "2026-12-10",
+    "snapshot": "2026-12-23",
     "gate": {
-      "minRows": 379,
+      "minRows": 380,
       "key": "date",
       "dateField": "date",
       "maxKeyLoss": 0
@@ -78,7 +78,7 @@
         },
         "transform": [
           {
-            "calculate": "year(toDate(datum.date))",
+            "calculate": "utcyear(toDate(datum.date))",
             "as": "yr"
           },
           {
@@ -126,7 +126,7 @@
               "y": {
                 "field": "sales",
                 "type": "quantitative",
-                "title": "Home sales registered in the year",
+                "title": "Registered home sales, by year of sale",
                 "axis": {
                   "format": "~s"
                 }

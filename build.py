@@ -8,7 +8,7 @@ from datetime import date
 
 ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT / 'archive/source.csv'
-SHA256 = '8007cb0df917d117eb7927d84873791b25ef1dbf1df588f725b41e6b341dd339'
+SHA256 = 'c9b8d3e19099e08e6f431f5d9b527d0ae13ca3632345e1c173ebe29b5f1ac9ad'
 
 def build():
     assert hashlib.sha256(SOURCE.read_bytes()).hexdigest() == SHA256, 'Frozen source changed; review before replacing snapshot'
@@ -16,7 +16,7 @@ def build():
         reader = csv.DictReader(f)
         assert reader.fieldnames == ['Date', 'Region_Name', 'Area_Code', 'Sales_Volume']
         source = list(reader)
-    assert len(source) == 148263, 'Unexpected source row count'
+    assert len(source) == 148668, 'Unexpected source row count'
     rows = []
     for r in source:
         if r['Area_Code'] != 'K04000001':
@@ -26,7 +26,7 @@ def build():
         assert d.day == 1 and r['Sales_Volume'].isdigit()
         rows.append((d.isoformat(), int(r['Sales_Volume'])))
     rows.sort()
-    assert len(rows) == 379 and rows[0] == ('1995-01-01', 49630) and rows[-1] == ('2026-07-01', 51275)
+    assert len(rows) == 380 and rows[0] == ('1995-01-01', 49630) and rows[-1] == ('2026-08-01', 47161)
     months = [int(d[:4])*12 + int(d[5:7]) for d,_ in rows]
     assert all(b-a == 1 for a,b in zip(months,months[1:])), 'Missing/duplicate month'
     assert dict(rows)['2020-04-01'] == 25054 and dict(rows)['2021-06-01'] == 169769
@@ -37,7 +37,7 @@ def build():
     (ROOT/'data').mkdir(exist_ok=True)
     with (ROOT/'data/monthly.csv').open('w',newline='',encoding='utf-8') as f:
         writer=csv.writer(f,lineterminator='\n');writer.writerow(['date','registered_sales']);writer.writerows(rows)
-    print(f'Wrote {len(rows)} months; 378 aggregates equal England plus Wales; one documented source discrepancy')
+    print(f'Wrote {len(rows)} months; 379 aggregates equal England plus Wales; one documented source discrepancy')
 
 if __name__ == '__main__':
     build()
