@@ -1,4 +1,4 @@
-Monthly residential property sales recorded in the UK House Price Index for England and Wales, January 1995–August 2026. **Recent counts are incomplete:** HM Land Registry warns against using the latest twelve months to infer sales-activity trends.
+Fewer homes were sold in England and Wales in 2023 than in 1995. Monthly residential property sales recorded in the UK House Price Index for England and Wales, January 1995–August 2026. **Recent counts are incomplete:** HM Land Registry warns against using the latest twelve months to infer sales-activity trends.
 
 ## What stands out
 
