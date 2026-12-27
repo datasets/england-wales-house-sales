@@ -1,4 +1,4 @@
-Fewer homes were sold in England and Wales in 2023 than in 1995. Monthly residential property sales recorded in the UK House Price Index for England and Wales, January 1995–August 2026. **Recent counts are incomplete:** HM Land Registry warns against using the latest twelve months to infer sales-activity trends.
+Home sales in England and Wales fell by two-thirds in a single month, July 2021, as a tax break was cut. Monthly residential property sales recorded in the UK House Price Index for England and Wales, January 1995–August 2026. **Recent counts are incomplete:** HM Land Registry warns against using the latest twelve months to infer sales-activity trends.
 
 ## What stands out
 

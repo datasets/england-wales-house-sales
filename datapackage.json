@@ -1,7 +1,7 @@
 {
   "name": "england-wales-house-sales",
   "title": "Registered home sales in England and Wales",
-  "description": "Fewer homes were sold in England and Wales in 2023 than in 1995. Home sales in England and Wales halved in 2008, from about 1.26 million in 2007 to 640,000, and have not returned to the 1.33 million of 2002. Monthly registered sales from HM Land Registry, January 1995 to August 2026.",
+  "description": "Home sales in England and Wales fell by two-thirds in a single month, July 2021, as a tax break was cut. Home sales in England and Wales halved in 2008, from about 1.26 million in 2007 to 640,000, and have not returned to the 1.33 million of 2002. Monthly registered sales from HM Land Registry, January 1995 to August 2026.",
   "status": "structured",
   "licenses": [
     {
